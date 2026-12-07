@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060812" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAFFElEQVR42u3dMVIbQRBAUVBRFJEDyMgIyTgBB+GAHIQTkBGSkZEQkuAIF1WW0MxOT+/s7vsRRWBj7f/bPUiWTs8vLr9OgI2y8xBAAIAAAAEAAgAEAAgAEACwWs6W+EN/vj+5coNyfnW/qJ/3dPRngskuis0FQHoxbDIA4gthkwEQXwibDGCq+H9uHpgzKB+vj4sKYZYAasUn/HaCyA4hPYBS+Um/3RgyI0gLgPgYMYSUAErkJ74Q5oigewDH5Cc+joXQM4KuAfwmP/FRE0KvCLoFkCX/2+0dc2bm+uV5sRF0CaCn/IRffxCZEYQHcEj+FvFJv80YDoUQGUFoANHyl4gfOX5xMtx16h1BWACR8v/2gBJ+2UFMuX49IwgJIEN+4q8nhJEiOBv5wSL9evb/n9f3++sRrm/z/wmOuPuTf5uH4ZpfbhzyqfWl9E0rUA/5ib+91ajmmkevQuHvCkF+1E6DiEmQvgK1jh7yi2BqBJE+hk6A0jrJj5YIIqfALrM28qPnJJjiZdgEKKmS/IiKIGoK7DIqK/lHQwQR1PoZMgFq7/7kx7EIsqbArmddUSd8bJOp3tR42jwBait090ekH61TYJdZMfnRYxVKCcDbF2JJlPraNAGOjR+7PzLOAi1rUNonxFh/MKIvPiIJm6ZbAA6/WMJhuCiAfQcKb2yFkdjnY8lB2AoEKxAgAPs/NngOMAFgAgACAAQACAAQACAAQACAAAABAALYKKWfbg4BrDoCIQhACCIQgAhMAwFACAKAtUgAMA0EACEIANYiAcA0EACEIABYiwQA00AAEIIAYC0SAEwDAUAIAoC1SAAwDQQAIQgAQhAAnA8EANNAABCCAGAtEgBMAwFACAKAtUgAMA0EACEIANYiAcA0EACEIABYiwQA00AAEIIAYC0SAEyDw5y5zDjEn5sHEwDkNwFAfAGA+AIA8Z0BQH4TAMQXAIgvABDfGQDkNwFAfAGA+FYgkN8EAPEFAOILAMR3BgD5TQAQXwAgvhUI5DcBQHwBgPgCID6cAcgPE4D4EADxIQDiwxmA/DABiA8BEB9WIPLDBCA+BEB8CID4cAYgP0wA4sMEID8EAAgAEAAgAEAAgAAAAQACAAQACAACAAQQyPXL87+v327vPMqYzE9/fnplAgACABICOL+6/+97H6+PHj0Mwz4f93mbNgGcAzD6/m8FghVojpqBUXxpCuDYOaDX2MK2OOZRy3m0OICSAwUwCqW+7jLrtQZhlMNvWAC140cEiPSj9dfxVQFMXYOcBZDpTY2nIStQSYVWIUSvPhFPxu561mUVQrYPtX6GHYJrp4AIcMiDrLv/5ABapoAI0Cp/pJehvwYtrVIEaJE/8oWYu8zaRIAed/4WH8OfCKupUwTkr5U/+mX4p+cXl18tf8Dn+9Pe79e8nfg+8T13sH7xo+Rv2UaaJ8Chv7xlEpgG5M+Q/+RkoE+I+X4wfj5Qma8JQY70o13L5hUochUqufsLYbniT71+ve7+oQFER1C6BglibOFbr1NP+cMD6BGB88CyablB9Za/SwC/RdAaghjWL/1v4kfL3y2A3hEIYl3CzyV/1wAyI8A6yJa/ewDHIhACjonfU/6UAEoiEALx55A/LYDSCIRA/Ez5UwMQAkYSf7YAaiIQw3akn0P+2QKYGoIg1if8XOIPEUBrCFg+c7/j4BABCIH4AhAC8QUgBtILQBRkFwCQgY9IggAAAQACAAQACAAQALBy/gITCdljkMOJwAAAAABJRU5ErkJggg==" />
+  <title>MPPGCL 3D Story Reels Studio</title>
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: #060812;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    /* Top Control Bar */
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      background: linear-gradient(to bottom, rgba(6,8,18,0.99) 78%, transparent);
+      padding: 7px 9px 10px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .top-row::-webkit-scrollbar { display: none; }
+    .brand {
+      font-size: 13.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .badge-3d {
+      background: linear-gradient(45deg, #00f5d4, #f43f5e);
+      color: #fff;
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+    .top-controls { display: flex; gap: 4px; align-items: center; }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 5px 8px;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active { background: #00f5d4; color: #000; border-color: #00f5d4; }
+    .pill.map-btn { background: linear-gradient(45deg, #7c3aed, #2563eb); border: none; }
+    .pill.pack-btn { background: linear-gradient(45deg, #d97706, #e11d48); border: none; }
+    .pill.install-btn { background: #10b981; color: #000; border: none; display: none; }
+
+    /* Subject Filter Chips */
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: rgba(0, 245, 212, 0.22);
+      border-color: #00f5d4;
+      color: #00f5d4;
+    }
+
+    /* Vertical Snap Reels Feed */
+    .feed {
+      height: 100dvh;
+      width: 100vw;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    .feed::-webkit-scrollbar { display: none; }
+
+    .reel {
+      position: relative;
+      height: 100dvh;
+      width: 100vw;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: #060812;
+      overflow: hidden;
+    }
+
+    /* 3D Animated Cartoon Stage (Top 39%) */
+    .stage-3d {
+      position: absolute;
+      top: 70px;
+      left: 8px;
+      right: 8px;
+      height: 39%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #080c1a;
+      border: 1.5px solid rgba(0, 245, 212, 0.35);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.85);
+      z-index: 10;
+    }
+    .stage-3d canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hud-top {
+      position: absolute;
+      top: 7px; left: 8px; right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 4px;
+    }
+    .hud-pill {
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(0,0,0,0.75);
+      padding: 3px 8px;
+      border-radius: 8px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255,255,255,0.16);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rec-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: blink 1s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes blink { 50% { opacity: 0.2; } }
+
+    .subtitle-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 7px;
+      right: 7px;
+      background: rgba(4, 7, 16, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.38;
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    .prog-track {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f43f5e, #00f5d4);
+    }
+    .paused-tag {
+      position: absolute;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.85);
+      padding: 9px 18px;
+      border-radius: 24px;
+      font-size: 15px;
+      font-weight: 900;
+      display: none;
+    }
+    .stage-3d.paused .paused-tag { display: block; }
+
+    /* Large Font Story + Official Definition + Blueprint Area */
+    .content-scroll {
+      position: absolute;
+      top: calc(70px + 39% + 8px);
+      bottom: 34px;
+      left: 10px;
+      right: 54px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+      z-index: 15;
+    }
+    .content-scroll::-webkit-scrollbar { display: none; }
+
+    /* Mystery Tracker Strip inside Reel */
+    .mystery-strip {
+      background: linear-gradient(90deg, rgba(124,58,237,0.28), rgba(244,63,94,0.22));
+      border: 1px solid rgba(167,139,250,0.45);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 800;
+      color: #fde047;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .t-cat { background: #7c3aed; color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+    .t-step { background: rgba(0,245,212,0.18); color: #00f5d4; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+    .t-pyq { background: rgba(245,158,11,0.22); border: 1px solid rgba(245,158,11,0.5); color: #fde047; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+
+    .reel-title {
+      font-size: calc(20px * var(--font-scale));
+      font-weight: 900;
+      line-height: 1.32;
+      color: #ffffff;
+    }
+
+    .card-story {
+      background: #141126;
+      border-left: 4px solid #f472b6;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: calc(17px * var(--font-scale));
+      line-height: 1.55;
+      color: #fdf2f8;
+    }
+
+    .card-def-hi {
+      background: #0f182c;
+      border-left: 4px solid #38bdf8;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: calc(17px * var(--font-scale));
+      line-height: 1.55;
+      color: #f8fafc;
+    }
+
+    .card-def-en {
+      background: #0c1324;
+      border-left: 4px solid #a78bfa;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: calc(15.5px * var(--font-scale));
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .card-formula {
+      background: rgba(0, 245, 212, 0.1);
+      border: 1.5px solid rgba(0, 245, 212, 0.35);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 800;
+      color: #6ee7b7;
+      line-height: 1.45;
+    }
+
+    .diagram-box {
+      background: #070d1c;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .card-dark {
+      background: rgba(244, 63, 94, 0.15);
+      border-left: 4px solid #fb7185;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.5;
+      color: #ffe4e6;
+    }
+
+    .pyq-box {
+      background: #172238;
+      border: 1.5px dashed #60a5fa;
+      color: #bfdbfe;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: calc(16.5px * var(--font-scale));
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .pyq-ans {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      color: #fde047;
+      line-height: 1.5;
+    }
+    .pyq-box.open .pyq-ans { display: block; }
+
+    /* Right Side Reel Action Rail */
+    .side-rail {
+      position: absolute;
+      right: 5px;
+      bottom: 44px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .r-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+    .r-circle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .r-circle:active { transform: scale(0.88); }
+    .r-lbl { font-size: 9.5px; font-weight: 800; color: #e2e8f0; }
+
+    .footer-bar {
+      position: absolute;
+      bottom: 7px; left: 10px; right: 54px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      z-index: 20;
+    }
+
+    .heart-pop {
+      position: absolute;
+      top: 46%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.4);
+      font-size: 80px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease-out;
+      z-index: 50;
+    }
+    .heart-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%;
+      height: 89dvh;
+      background: #0d1220;
+      border-radius: 20px 20px 0 0;
+      padding: 16px;
+      overflow-y: auto;
+      border-top: 2px solid #00f5d4;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 0;
+      background: #0d1220;
+      padding: 4px 0 10px;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .sheet-head h3 { font-size: 18px; color: #00f5d4; }
+
+    /* Story Roadmap & Mystery Tracker Cards */
+    .arc-card {
+      background: #131b30;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .arc-head {
+      background: linear-gradient(90deg, #1e1b4b, #172554);
+      padding: 11px 13px;
+    }
+    .arc-unit { font-size: 13px; font-weight: 800; color: #38bdf8; margin-bottom: 3px; }
+    .arc-story-title { font-size: 16.5px; font-weight: 900; color: #fde047; margin-bottom: 4px; }
+    .arc-hook { font-size: 14px; line-height: 1.45; color: #e2e8f0; }
+
+    .chap-row {
+      padding: 11px 13px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .chap-row.unlocked { background: rgba(0, 245, 212, 0.06); }
+    .chap-title { font-size: 15px; font-weight: 800; color: #f8fafc; }
+    .chap-clue { font-size: 13px; color: #a7f3d0; margin-top: 3px; }
+    .play-chip {
+      background: #00f5d4;
+      color: #000;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* Voice Pack Selector Cards */
+    .vpack-card {
+      background: #151e34;
+      border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .vpack-card.selected {
+      border-color: #00f5d4;
+      background: rgba(0, 245, 212, 0.12);
+    }
+    .vpack-title { font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+    .vpack-desc { font-size: 14px; color: #cbd5e1; line-height: 1.4; }
+
+    .h-item {
+      background: #161e34;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-row">
+      <div class="brand">MPPGCL <span class="badge-3d">3D STORY</span></div>
+      <div class="top-controls">
+        <button class="pill install-btn" id="installBtn" onclick="triggerInstall()">📲 Install</button>
+        <button class="pill map-btn" onclick="openStoryMap()">🗺️ Story Map</button>
+        <button class="pill pack-btn" onclick="openVoiceStudio()">🎙️ Voice Packs</button>
+        <button class="pill" id="voiceBtn" onclick="toggleVoice()">🔊 Voice: OFF</button>
+        <button class="pill" id="fontBtn" onclick="cycleFontSize()">🔍 A+</button>
+        <button class="pill" onclick="openHistory()">🕒 (<span id="histCount">0</span>)</button>
+      </div>
+    </div>
+    <div class="chips" id="chipBar">
+      <div class="chip selected" data-cat="ALL">All Subjects (1000+)</div>
+      <div class="chip" data-cat="Power Plant">Power Plant (5)</div>
+      <div class="chip" data-cat="Thermodynamics">Thermo (3)</div>
+      <div class="chip" data-cat="IC, RAC & HT">IC, RAC & HT (3)</div>
+      <div class="chip" data-cat="Fluid & Hydro">Fluid & Hydro (4)</div>
+      <div class="chip" data-cat="EM & SOM">EM & SOM (6)</div>
+      <div class="chip" data-cat="TOM & DOM">TOM & DOM (4)</div>
+      <div class="chip" data-cat="Production">Production (4)</div>
+      <div class="chip" data-cat="Metrology & IE">Metrology & IE (2)</div>
+      <div class="chip" data-cat="MP GK & Non-Tech">MP GK & Non-Tech (3)</div>
+    </div>
+  </div>
+
+  <div class="feed" id="feed"></div>
+
+  <!-- SUBJECT STORY ROADMAP & MYSTERY TRACKER MODAL -->
+  <div class="modal" id="mapModal" onclick="if(event.target===this)closeStoryMap()">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>🗺️ सिलेबस स्टोरी रोडमैप और रहस्य ट्रैकर</h3>
+        <button class="pill" onclick="closeStoryMap()">✕ बंद करें</button>
+      </div>
+      <div id="trackerSummary" style="background:#172036;padding:12px;border-radius:12px;margin-bottom:14px;font-size:15px;line-height:1.5;color:#fde047;"></div>
+      <div id="arcsContainer"></div>
+    </div>
+  </div>
+
+  <!-- VOICE PACKS & NATURAL SPEECH STUDIO MODAL -->
+  <div class="modal" id="voiceModal" onclick="if(event.target===this)closeVoiceStudio()">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>🎙️ सुंदर वॉयस पैक स्टूडियो (Voice Packs)</h3>
+        <button class="pill" onclick="closeVoiceStudio()">✕ बंद करें</button>
+      </div>
+      <p style="font-size:14.5px;color:#cbd5e1;margin-bottom:12px;line-height:1.45;">
+        हर कहानी में सूत्रधार (Narrator), हीरो, भूत/गुरुजी और सीनियर इंजीनियर की आवाज़ और टोन अलग-अलग रहती है। नीचे से अपना पसंदीदा Voice Pack चुनें:
+      </p>
+      <div id="voicePacksContainer"></div>
+      <div style="margin-top:14px;background:#131a2e;padding:12px;border-radius:12px;">
+        <div style="font-size:14.5px;font-weight:800;color:#38bdf8;margin-bottom:6px;">📱 फोन का मुख्य हिंदी वॉइस इंजन चुनें:</div>
+        <select id="voiceEngineSelect" onchange="selectSystemVoice(this.value)" style="width:100%;padding:10px;border-radius:10px;background:#090d1a;color:#fff;border:1px solid #38bdf8;font-size:14px;"></select>
+        <button class="pill active" style="margin-top:10px;width:100%;padding:10px;font-size:14px;" onclick="testCurrentVoicePack()">▶ अभी इस Voice Pack की आवाज़ टेस्ट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATCH HISTORY MODAL -->
+  <div class="modal" id="histModal" onclick="if(event.target===this)closeHistory()">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>🕒 Watch History & Saved Reels</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="pill" onclick="clearHistory()">Clear</button>
+          <button class="pill" onclick="closeHistory()">✕ Close</button>
+        </div>
+      </div>
+      <div id="histList"></div>
+    </div>
+  </div>
+
+  <script src="syllabus_data.js"></script>
+  <script>
+    // Polyfill roundRect
+    if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        if (w < 2 * r) r = w / 2;
+        if (h < 2 * r) r = h / 2;
+        this.beginPath();
+        this.moveTo(x + r, y);
+        this.arcTo(x + w, y, x + w, y + h, r);
+        this.arcTo(x + w, y + h, x, y + h, r);
+        this.arcTo(x, y + h, x, y, r);
+        this.arcTo(x, y, x + w, y, r);
+        this.closePath();
+        return this;
+      };
+    }
+
+    const ARCS = window.MPPGCL_SUBJECT_ARCS || [];
+    const TOPICS = window.MPPGCL_SYLLABUS || [];
+    const DIAGRAMS = window.MPPGCL_DIAGRAMS || {};
+
+    // 4 Selectable Voice Packs with Distinct Pitches, Rates & Emotional Tone Modifiers
+    const VOICE_PACKS = [
+      {
+        id: "horror_yt",
+        name: "👻 Pack 1: YouTube Horror & Mystery Storyteller (Khooni Monday Style)",
+        desc: "भारी और सस्पेंस भरी सूत्रधार आवाज़ + डरावना भूत टोन + स्पष्ट इंजीनियरिंग व्याख्या।",
+        narratorPitch: 0.80, heroPitch: 1.02, ghostPitch: 0.72, mentorPitch: 1.15, rateMult: 0.93
+      },
+      {
+        id: "desi_funny",
+        name: "😂 Pack 2: Desi Funny & Dramatic Cast (Energetic Comedy)",
+        desc: "मज़ेदार, नाटकीय और जोशीली बातचीत—बंटी, चंटू और गोलू के कॉमेडी अंदाज़ के साथ।",
+        narratorPitch: 0.92, heroPitch: 1.06, ghostPitch: 1.14, mentorPitch: 1.18, rateMult: 1.02
+      },
+      {
+        id: "calm_guru",
+        name: "🎓 Pack 3: Calm & Clear Guruji Mode (Deep Memorization)",
+        desc: "शांत, मीठी और धीमी आवाज़—मुख्य परिभाषा और परीक्षा के सूत्र गहराई से याद करने के लिए।",
+        narratorPitch: 0.88, heroPitch: 0.98, ghostPitch: 0.86, mentorPitch: 1.10, rateMult: 0.88
+      },
+      {
+        id: "fast_rev",
+        name: "⚡ Pack 4: Superfast Exam Revision Express (1.2x Pace)",
+        desc: "परीक्षा से पहले तेज़ गति में पूरी कहानी और PYQ दोहराने के लिए।",
+        narratorPitch: 0.90, heroPitch: 1.02, ghostPitch: 0.82, mentorPitch: 1.14, rateMult: 1.18
+      }
+    ];
+
+    const EPISODE_ANGLES = [
+      "🎬 3D STORY + OFFICIAL DEFINITION",
+      "⚠️ MPPGCL CBT EXAM TRAP ALERT",
+      "📐 FORMULA + NUMERICAL MASTERCLASS",
+      "💀 DARK HUMOUR & MOVIE MEMORY",
+      "🏛️ PAST PAPER (PYQ) BREAKDOWN"
+    ];
+
+    let activeFilter = "ALL";
+    let pinnedTopicId = null;
+    let currentReelNum = 1;
+    let totalRendered = 0;
+    let voiceEnabled = false;
+    let isPaused = false;
+    let speed = 1;
+    let videoTime = 0; // 0 to 40 seconds per 3D cartoon episode
+    let selectedPackId = localStorage.getItem("mppgcl_voice_pack") || "horror_yt";
+    let unlockedIds = JSON.parse(localStorage.getItem("mppgcl_unlocked_clues") || "[]");
+    let historyList = JSON.parse(localStorage.getItem("mppgcl_3d_history") || "[]");
+    let fontScaleIdx = 0;
+    const FONT_SCALES = [
+      { val: 1.0, label: "🔍 A+" },
+      { val: 1.15, label: "🔍 A++" },
+      { val: 1.30, label: "🔍 MAX" }
+    ];
+
+    function cycleFontSize() {
+      fontScaleIdx = (fontScaleIdx + 1) % FONT_SCALES.length;
+      document.documentElement.style.setProperty("--font-scale", FONT_SCALES[fontScaleIdx].val);
+      document.getElementById("fontBtn").textContent = FONT_SCALES[fontScaleIdx].label;
+    }
+
+    function getArcForCat(cat) {
+      return ARCS.find(a => a.cat === cat) || ARCS[0];
+    }
+
+    function unlockTopicClue(topicId) {
+      if (!unlockedIds.includes(topicId)) {
+        unlockedIds.push(topicId);
+        localStorage.setItem("mppgcl_unlocked_clues", JSON.stringify(unlockedIds));
+      }
+    }
+
+    function getRankName(count) {
+      if (count >= 30) return "🏆 महा-विजेता (MPPGCL JE Topper)";
+      if (count >= 20) return "⚡ पावर प्लांट मास्टर";
+      if (count >= 10) return "🔍 रहस्य खोजी (Mystery Seeker)";
+      return "🌱 प्रशिक्षु इंजीनियर (Trainee)";
+    }
+
+    // ==================== STORY ROADMAP & MYSTERY TRACKER MODAL ====================
+    function openStoryMap() {
+      const sumBox = document.getElementById("trackerSummary");
+      sumBox.innerHTML = `
+        <div><b>तुम्हारी वर्तमान रैंक:</b> ${getRankName(unlockedIds.length)}</div>
+        <div style="margin-top:4px;"><b>अनलॉक किए गए रहस्य और अध्याय:</b> ${unlockedIds.length} / ${TOPICS.length} पूर्ण</div>
+        <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">नीचे प्रत्येक विषय का क्रमबद्ध स्टोरी स्ट्रक्चर दिया गया है। किसी भी अध्याय पर टैप करके उसकी 3D कार्टून वीडियो देखें:</div>
+      `;
+
+      const container = document.getElementById("arcsContainer");
+      container.innerHTML = ARCS.map(arc => {
+        const arcUnlocked = arc.chapters.filter(ch => unlockedIds.includes(ch.id)).length;
+        return `
+          <div class="arc-card">
+            <div class="arc-head">
+              <div class="arc-unit">${arc.unitTitle} • प्रगति: ${arcUnlocked}/${arc.chapters.length}</div>
+              <div class="arc-story-title">${arc.storyTitle}</div>
+              <div class="arc-hook">${arc.storyHook}</div>
+            </div>
+            ${arc.chapters.map(ch => {
+              const isDone = unlockedIds.includes(ch.id);
+              return `
+                <div class="chap-row ${isDone ? "unlocked" : ""}" onclick="startChapter('${arc.cat}', '${ch.id}')">
+                  <div>
+                    <div class="chap-title">${isDone ? "✅" : "🔒"} ${ch.title}</div>
+                    <div class="chap-clue">${isDone ? ch.clue : "रहस्य लॉक है — वीडियो देखकर सुराग अनलॉक करें"}</div>
+                  </div>
+                  <span class="play-chip">▶ 3D देखें</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("mapModal").classList.add("open");
+    }
+    function closeStoryMap() { document.getElementById("mapModal").classList.remove("open"); }
+
+    function startChapter(cat, topicId) {
+      closeStoryMap();
+      activeFilter = cat;
+      pinnedTopicId = topicId;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("selected", c.dataset.cat === cat));
+      resetFeed();
+    }
+
+    // ==================== VOICE PACKS & NATURAL SPEECH ENGINE ====================
+    let allVoices = [];
+    let selectedVoiceURI = localStorage.getItem("mppgcl_sys_voice_uri") || "";
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      allVoices = window.speechSynthesis.getVoices();
+      const sel = document.getElementById("voiceEngineSelect");
+      if (!sel || !allVoices.length) return;
+
+      // Sort Hindi & Indian voices first
+      const sorted = [...allVoices].sort((a, b) => {
+        const aHi = /hi|in/i.test(a.lang) ? 0 : 1;
+        const bHi = /hi|in/i.test(b.lang) ? 0 : 1;
+        return aHi - bHi;
+      });
+
+      sel.innerHTML = sorted.map(v =>
+        `<option value="${v.voiceURI}" ${v.voiceURI === selectedVoiceURI ? "selected" : ""}>${v.name} (${v.lang})</option>`
+      ).join("");
+
+      if (!selectedVoiceURI) {
+        const best = sorted.find(v => /Google.*हिन्दी|Google.*Hindi/i.test(v.name)) ||
+                     sorted.find(v => v.lang === "hi-IN") ||
+                     sorted[0];
+        if (best) {
+          selectedVoiceURI = best.voiceURI;
+          sel.value = selectedVoiceURI;
+        }
+      }
+    }
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function openVoiceStudio() {
+      populateVoices();
+      const box = document.getElementById("voicePacksContainer");
+      box.innerHTML = VOICE_PACKS.map(p => `
+        <div class="vpack-card ${p.id === selectedPackId ? "selected" : ""}" onclick="chooseVoicePack('${p.id}')">
+          <div class="vpack-title">${p.id === selectedPackId ? "✅ " : ""}${p.name}</div>
+          <div class="vpack-desc">${p.desc}</div>
+        </div>
+      `).join("");
+      document.getElementById("voiceModal").classList.add("open");
+    }
+    function closeVoiceStudio() { document.getElementById("voiceModal").classList.remove("open"); }
+
+    function chooseVoicePack(packId) {
+      selectedPackId = packId;
+      localStorage.setItem("mppgcl_voice_pack", packId);
+      openVoiceStudio();
+    }
+
+    function selectSystemVoice(uri) {
+      selectedVoiceURI = uri;
+      localStorage.setItem("mppgcl_sys_voice_uri", uri);
+    }
+
+    function testCurrentVoicePack() {
+      voiceEnabled = true;
+      const btn = document.getElementById("voiceBtn");
+      btn.textContent = "🔊 Voice: ON";
+      btn.classList.add("active");
+      speakEpisode(currentReelNum);
+    }
+
+    const PHONETIC_RULES = [
+      [/MPPGCL/gi, "एम पी पी जी सी एल"],
+      [/NTPC/gi, "एन टी पी सी"],
+      [/SFD/g, "एस एफ डी"],
+      [/BMD/g, "बी एम डी"],
+      [/VCRS/g, "वी सी आर एस"],
+      [/VARS/g, "वी ए आर एस"],
+      [/COP/g, "सी ओ पी"],
+      [/NPSH/g, "एन पी एस एच"],
+      [/LMTD/g, "एल एम टी डी"],
+      [/SFEE/g, "एस एफ ई ई"],
+      [/PYQ/g, "पी वाई क्यू"],
+      [/EDM/g, "ई डी एम"],
+      [/ECM/g, "ई सी एम"],
+      [/PERT/g, "पर्ट"],
+      [/CPM/g, "सी पी एम"],
+      [/EOQ/g, "ई ओ क्यू"],
+      [/ESP/g, "ई एस पी"],
+      [/Rankine/gi, "रैंकिन"],
+      [/Boiler/gi, "बॉयलर"],
+      [/Turbine/gi, "टरबाइन"],
+      [/Condenser/gi, "कंडेंसर"],
+      [/Reheating/gi, "रीहीटिंग"],
+      [/Regeneration/gi, "रीजेनरेशन"],
+      [/Efficiency/gi, "एफिशिएंसी"],
+      [/Entropy/gi, "एन्ट्रॉपी"],
+      [/Enthalpy/gi, "एन्थैल्पी"],
+      [/Viscosity/gi, "विस्कोसिटी"],
+      [/Bernoulli/gi, "बर्नौली"],
+      [/Venturimeter/gi, "वेंचुरीमीटर"],
+      [/Cavitation/gi, "कैविटेशन"],
+      [/Torque/gi, "टॉर्क"],
+      [/Buckling/gi, "बकलिंग"],
+      [/Flywheel/gi, "फ्लाईव्हील"],
+      [/Governor/gi, "गवर्नर"],
+      [/Involute/gi, "इन्वॉल्यूट"],
+      [/Interference/gi, "इंटरफेरेंस"],
+      [/Annealing/gi, "एनीलिंग"],
+      [/Tempering/gi, "टेम्परिंग"],
+      [/Quenching/gi, "क्वेंचिंग"],
+      [/Vernier/gi, "वर्नियर"],
+      [/Micrometer/gi, "माइक्रोमीटर"],
+      [/Sine Bar/gi, "साइन बार"],
+      [/Mock Test/gi, "मॉक टेस्ट"],
+      [/Syllabus/gi, "सिलेबस"],
+      [/Overconfidence/gi, "ओवरकॉन्फिडेंस"],
+      [/Reels/gi, "रील्स"],
+      [/Laminar/gi, "लेमिनार"],
+      [/Turbulent/gi, "टर्बुलेंट"],
+      [/Nozzle/gi, "नोजल"],
+      [/Throat/gi, "थ्रोट"],
+      [/Erosion/gi, "इरोजन"],
+      [/Supercritical/gi, "सुपरक्रिटिकल"],
+      [/Moderator/gi, "मॉडरेटर"],
+      [/Control Rods/gi, "कंट्रोल रॉड्स"],
+      [/η/g, "एफिशिएंसी "],
+      [/μ/g, "म्यू "],
+      [/σ/g, "सिग्मा "],
+      [/τ/g, "टाऊ "],
+      [/Δ/g, "डेल्टा "],
+      [/ω/g, "ओमेगा "],
+      [/≥/g, " ग्रेटर दैन इक्वल टू "],
+      [/≤/g, " लेस दैन इक्वल टू "],
+      [/²/g, " स्क्वायर"],
+      [/³/g, " क्यूब"]
+    ];
+
+    function makeSpeechNatural(raw) {
+      let txt = raw.replace(/[\u{1F300}-\u{1FAFF}]/gu, "");
+      for (const [rx, rep] of PHONETIC_RULES) {
+        txt = txt.replace(rx, rep);
+      }
+      return txt.replace(/—/g, ", ").replace(/\s+/g, " ").trim();
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById("voiceBtn");
+      btn.textContent = voiceEnabled ? "🔊 Voice: ON" : "🔊 Voice: OFF";
+      btn.classList.toggle("active", voiceEnabled);
+      if (voiceEnabled) speakEpisode(currentReelNum);
+      else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakEpisode(num) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      populateVoices();
+      const d = getReelItem(num, activeFilter);
+      const pack = VOICE_PACKS.find(p => p.id === selectedPackId) || VOICE_PACKS[0];
+      const baseVoice = allVoices.find(v => v.voiceURI === selectedVoiceURI) ||
+                        allVoices.find(v => v.lang === "hi-IN") ||
+                        allVoices[0];
+
+      // Speak each character's line with their distinct role pitch & natural phrasing
+      d.dialogues.forEach((line, idx) => {
+        const charMeta = d.arc.cast[line.sp] || d.arc.cast.N;
+        let rolePitch = pack.narratorPitch;
+        if (charMeta.role === "hero") rolePitch = pack.heroPitch;
+        else if (charMeta.role === "ghost") rolePitch = pack.ghostPitch;
+        else if (charMeta.role === "mentor") rolePitch = pack.mentorPitch;
+
+        const clean = makeSpeechNatural(line.text);
+        const u = new SpeechSynthesisUtterance(clean);
+        if (baseVoice) u.voice = baseVoice;
+        u.lang = "hi-IN";
+        u.pitch = rolePitch;
+        u.rate = (charMeta.rate || 0.96) * pack.rateMult * speed;
+        u.onstart = () => {
+          videoTime = idx * 8;
+        };
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    // ==================== INFINITE 3D STORY REELS FEED ====================
+    function getReelItem(num, filter) {
+      let pool = filter === "ALL" ? TOPICS : TOPICS.filter(t => t.cat === filter);
+      if (!pool.length) pool = TOPICS;
+
+      let base;
+      if (num === 1 && pinnedTopicId) {
+        base = TOPICS.find(t => t.id === pinnedTopicId) || pool[0];
+      } else {
+        // Sequential order inside a subject so the story unfolds chapter by chapter!
+        const idx = (num - 1) % pool.length;
+        base = pool[idx];
+      }
+
+      const arc = getArcForCat(base.cat);
+      const chapInfo = arc.chapters.find(c => c.id === base.id) || arc.chapters[0];
+      const angle = EPISODE_ANGLES[Math.floor((num - 1) / pool.length) % EPISODE_ANGLES.length];
+      const round = Math.floor((num - 1) / pool.length) + 1;
+
+      return {
+        num,
+        id: base.id,
+        cat: base.cat,
+        step: base.step,
+        totalSteps: arc.chapters.length,
+        arc,
+        clue: chapInfo ? chapInfo.clue : "",
+        diag: base.diag,
+        pyq_tag: base.pyq_tag,
+        angle,
+        title: `#${num} • ${base.title}${round > 1 ? " [Revision #" + round + "]" : ""}`,
+        dialogues: base.dialogues,
+        story_hi: base.story_hi,
+        def_hi: base.def_hi,
+        def_en: base.def_en,
+        formula: base.formula,
+        dark: base.dark,
+        q: base.q,
+        a: base.a
+      };
+    }
+
+    function appendReels(batch = 6) {
+      const feed = document.getElementById("feed");
+      for (let i = 0; i < batch; i++) {
+        totalRendered++;
+        const d = getReelItem(totalRendered, activeFilter);
+        const slide = document.createElement("div");
+        slide.className = "reel";
+        slide.dataset.num = d.num;
+        slide.dataset.cat = d.cat;
+        slide.dataset.id = d.id;
+
+        const firstSp = d.arc.cast[d.dialogues[0].sp] || d.arc.cast.N;
+        const svgDiagram = DIAGRAMS[d.diag] || DIAGRAMS.rankine;
+
+        slide.innerHTML = `
+          <div class="stage-3d" id="st3d-${d.num}" onclick="togglePlay(this)">
+            <canvas></canvas>
+            <div class="hud-top">
+              <span class="hud-pill"><span class="rec-dot"></span> 3D STORY • अध्याय ${d.step}/${d.totalSteps}</span>
+              <span class="hud-pill" style="color:#00f5d4;" id="clk-${d.num}">0:00 / 0:40</span>
+            </div>
+            <div class="paused-tag">⏸ PAUSED (Tap to Play)</div>
+            <div class="subtitle-bar" id="sub-${d.num}">
+              <span style="color:${firstSp.color};">${firstSp.name}:</span> ${d.dialogues[0].text}
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="prg-${d.num}"></div></div>
+          </div>
+
+          <div class="heart-pop" id="hrt-${d.num}">❤️</div>
+
+          <div class="content-scroll">
+            <div class="mystery-strip" onclick="openStoryMap()">
+              <span>${d.clue}</span>
+              <span style="color:#00f5d4;white-space:nowrap;">Map 🗺️</span>
+            </div>
+
+            <div class="tag-row">
+              <span class="t-cat">${d.cat}</span>
+              <span class="t-step">${d.angle}</span>
+              <span class="t-pyq">🏛️ ${d.pyq_tag}</span>
+            </div>
+
+            <div class="reel-title">${d.title}</div>
+
+            <div class="card-story"><b>🎬 कहानी का दृश्य (YouTube Story Mode):</b> ${d.story_hi}</div>
+            <div class="card-def-hi"><b>📘 ${d.def_hi}</b></div>
+            <div class="card-def-en"><b>Official English Definition:</b> ${d.def_en}</div>
+            <div class="card-formula">📐 परीक्षा के मुख्य सूत्र: ${d.formula}</div>
+
+            <div class="diagram-box">${svgDiagram}</div>
+
+            <div class="card-dark">💀 ${d.dark}</div>
+
+            <button class="pyq-box" onclick="this.classList.toggle('open')">
+              🎯 ${d.q} (उत्तर देखने के लिए टैप करें 👇)
+              <div class="pyq-ans">✅ ${d.a}</div>
+            </button>
+          </div>
+
+          <div class="side-rail">
+            <div class="r-btn" onclick="likeReel(${d.num}, false)">
+              <div class="r-circle" id="fav-${d.num}">🤍</div>
+              <div class="r-lbl">Save</div>
+            </div>
+            <div class="r-btn" onclick="speakEpisode(${d.num})">
+              <div class="r-circle">🔊</div>
+              <div class="r-lbl">Listen</div>
+            </div>
+            <div class="r-btn" onclick="changeSpeed()">
+              <div class="r-circle spd-txt">${speed}x</div>
+              <div class="r-lbl">Speed</div>
+            </div>
+            <div class="r-btn" onclick="openStoryMap()">
+              <div class="r-circle">🗺️</div>
+              <div class="r-lbl">Map</div>
+            </div>
+          </div>
+
+          <div class="footer-bar">
+            <span>${d.arc.storyTitle.replace("👻 रहस्यमय कहानी: ", "").replace("🔮 रहस्यमय कहानी: ", "").replace("💔 रहस्यमय कहानी: ", "").replace("🌊 रहस्यमय कहानी: ", "").replace("🌉 रहस्यमय कहानी: ", "").replace("⚙️ रहस्यमय कहानी: ", "").replace("🔥 रहस्यमय कहानी: ", "").replace("🕵️ रहस्यमय कहानी: ", "").replace("🗺️ रहस्यमय कहानी: ", "")}</span>
+            <span>Reel ${d.num} / 1000+</span>
+          </div>
+        `;
+
+        let lastTap = 0;
+        slide.addEventListener("click", (e) => {
+          if (e.target.closest("button") || e.target.closest(".side-rail") || e.target.closest(".mystery-strip")) return;
+          const now = Date.now();
+          if (now - lastTap < 270) likeReel(d.num, true);
+          lastTap = now;
+        });
+
+        feed.appendChild(slide);
+        observer.observe(slide);
+      }
+    }
+
+    function togglePlay(el) {
+      isPaused = !isPaused;
+      el.classList.toggle("paused", isPaused);
+      if (isPaused && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function changeSpeed() {
+      const arr = [1, 1.25, 1.5];
+      speed = arr[(arr.indexOf(speed) + 1) % arr.length];
+      document.querySelectorAll(".spd-txt").forEach(el => el.textContent = speed + "x");
+    }
+
+    function likeReel(num, burst) {
+      const ico = document.getElementById(`fav-${num}`);
+      if (ico) ico.textContent = ico.textContent === "🤍" ? "❤️" : "🤍";
+      if (burst) {
+        const h = document.getElementById(`hrt-${num}`);
+        if (h) { h.classList.add("show"); setTimeout(() => h.classList.remove("show"), 550); }
+      }
+      saveHistory(num, true);
+    }
+
+    function saveHistory(num, starred) {
+      const d = getReelItem(num, activeFilter);
+      unlockTopicClue(d.id);
+      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      historyList = historyList.filter(x => !(x.num === num && x.cat === activeFilter));
+      historyList.unshift({ num, cat: activeFilter, sub: d.cat, title: d.title, time: t, star: starred });
+      if (historyList.length > 250) historyList.pop();
+      localStorage.setItem("mppgcl_3d_history", JSON.stringify(historyList));
+      document.getElementById("histCount").textContent = historyList.length;
+    }
+
+    function openHistory() {
+      const box = document.getElementById("histList");
+      if (!historyList.length) {
+        box.innerHTML = `<p style="color:#94a3b8;font-size:15px;">अभी तक कोई 3D कहानी रील नहीं देखी गई है।</p>`;
+      } else {
+        box.innerHTML = historyList.map(h => `
+          <div class="h-item" onclick="jumpTo(${h.num}, '${h.cat}')">
+            <div>
+              <div style="font-size:15px;font-weight:800;">${h.star ? "❤️ " : ""}${h.title}</div>
+              <div style="font-size:12.5px;color:#94a3b8;margin-top:3px;">${h.sub} • ${h.time}</div>
+            </div>
+            <span style="color:#00f5d4;font-size:13px;font-weight:900;">Watch ↗</span>
+          </div>
+        `).join("");
+      }
+      document.getElementById("histModal").classList.add("open");
+    }
+    function closeHistory() { document.getElementById("histModal").classList.remove("open"); }
+    function clearHistory() {
+      historyList = [];
+      localStorage.setItem("mppgcl_3d_history", "[]");
+      document.getElementById("histCount").textContent = "0";
+      openHistory();
+    }
+
+    function jumpTo(target, filterCat) {
+      closeHistory();
+      if (filterCat && filterCat !== activeFilter) {
+        activeFilter = filterCat;
+        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("selected", c.dataset.cat === activeFilter));
+        resetFeed();
+      }
+      while (totalRendered < target) appendReels(8);
+      const el = document.querySelector(`.reel[data-num="${target}"]`);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("chipBar").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      activeFilter = chip.dataset.cat;
+      pinnedTopicId = null;
+      resetFeed();
+    });
+
+    function resetFeed() {
+      document.getElementById("feed").innerHTML = "";
+      totalRendered = 0;
+      videoTime = 0;
+      appendReels(6);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          currentReelNum = Number(entry.target.dataset.num);
+          videoTime = 0;
+          isPaused = false;
+          const st = document.getElementById(`st3d-${currentReelNum}`);
+          if (st) st.classList.remove("paused");
+          saveHistory(currentReelNum, false);
+          if (voiceEnabled) speakEpisode(currentReelNum);
+          if (currentReelNum >= totalRendered - 2) appendReels(6);
+        }
+      });
+    }, { threshold: 0.65 });
+
+    // ==================== 60FPS REAL-TIME 3D PERSPECTIVE CARTOON ENGINE ====================
+    // Projects 3D world coordinates (x, y, z) onto 2D Retina canvas with true depth scaling & lighting
+    function project3D(x, y, z, w, h, camX, camZ) {
+      const fov = 320;
+      const dz = Math.max(40, z - camZ);
+      const scale = fov / dz;
+      const sx = w * 0.5 + (x - camX) * scale;
+      const sy = h * 0.44 - y * scale;
+      return { sx, sy, scale };
+    }
+
+    let t3d = 0;
+    const particles3D = Array.from({ length: 32 }, (_, i) => ({
+      x: (Math.random() - 0.5) * 420,
+      y: Math.random() * 140 - 20,
+      z: 90 + Math.random() * 260,
+      sp: 0.4 + Math.random() * 0.8,
+      idx: i
+    }));
+
+    function render3DWorld() {
+      if (!isPaused) {
+        t3d += 0.045 * speed;
+        videoTime += (1 / 60) * speed;
+        if (videoTime >= 40) videoTime = 0;
+
+        const slide = document.querySelector(`.reel[data-num="${currentReelNum}"]`);
+        if (slide) {
+          const d = getReelItem(currentReelNum, activeFilter);
+          const beatIdx = Math.min(d.dialogues.length - 1, Math.floor(videoTime / 8));
+          const activeLine = d.dialogues[beatIdx];
+          const spCode = activeLine ? activeLine.sp : "N";
+          const emo = activeLine ? activeLine.emo : "mystery";
+          const spMeta = d.arc.cast[spCode] || d.arc.cast.N;
+
+          // Update HUD & Large Video Subtitles
+          const prg = document.getElementById(`prg-${currentReelNum}`);
+          const clk = document.getElementById(`clk-${currentReelNum}`);
+          const sub = document.getElementById(`sub-${currentReelNum}`);
+          if (prg) prg.style.width = ((videoTime / 40) * 100) + "%";
+          if (clk) clk.textContent = `0:${String(Math.floor(videoTime)).padStart(2, "0")} / 0:40`;
+          if (sub && activeLine) {
+            sub.innerHTML = `<span style="color:${spMeta.color};">${spMeta.name}:</span> ${activeLine.text}`;
+          }
+
+          // Retina HD Canvas
+          const canvas = slide.querySelector("canvas");
+          const ctx = canvas.getContext("2d");
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+          const tw = Math.floor(rect.width * dpr), th = Math.floor(rect.height * dpr);
+          if (canvas.width !== tw || canvas.height !== th) {
+            canvas.width = tw;
+            canvas.height = th;
+          }
+
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          const w = rect.width, h = rect.height;
+
+          // Smooth Camera Tracking towards Active Speaker
+          const targetCamX = spCode === "C1" ? -42 : (spCode === "C2" ? 0 : (spCode === "C3" ? 42 : 0));
+          const camX = targetCamX * 0.45 + Math.sin(t3d * 0.4) * 8;
+          const camZ = -90 + Math.cos(t3d * 0.35) * 6;
+
+          // 1. 3D Atmospheric Skybox per Story Environment
+          draw3DSkybox(ctx, w, h, d.arc.env, t3d);
+
+          // 2. 3D Perspective Floor Grid (Moving Depth Illusion)
+          draw3DFloorGrid(ctx, w, h, camX, camZ, t3d, d.arc.env);
+
+          // 3. 3D Floating Environment Particles (Mist / Snow / Fire Sparks / Bubbles)
+          draw3DParticles(ctx, w, h, camX, camZ, t3d, d.arc.env);
+
+          // 4. 3D Background Subject Landmark (Cooling Towers / Temple / Bridge / Dam / Forge)
+          draw3DEnvProp(ctx, w, h, camX, camZ, t3d, d.arc.env);
+
+          // 5. 3D Articulated Walking & Talking Characters (Sorted by Z-depth!)
+          const actors = [
+            {
+              code: "C1",
+              meta: d.arc.cast.C1,
+              // Hero walks forward and gestures dynamically!
+              x: -88 + Math.sin(t3d * 0.7) * 18,
+              y: -36,
+              z: 145 + Math.cos(t3d * 0.7) * 18,
+              walking: true
+            },
+            {
+              code: "C2",
+              meta: d.arc.cast.C2,
+              // Ghost / Funny / Co-host floats or walks in center-left/right
+              x: 4 + Math.cos(t3d * 0.85) * 22,
+              y: d.arc.cast.C2.role === "ghost" ? -26 + Math.sin(t3d * 2.2) * 8 : -36,
+              z: 168 + Math.sin(t3d * 0.85) * 16,
+              walking: d.arc.cast.C2.role !== "ghost"
+            },
+            {
+              code: "C3",
+              meta: d.arc.cast.C3,
+              // Mentor / Senior Engineer stands & explains on right
+              x: 92 + Math.sin(t3d * 0.5) * 10,
+              y: -36,
+              z: 150,
+              walking: false
+            }
+          ];
+
+          // Sort back-to-front (Painter's algorithm) for true 3D occlusion
+          actors.sort((a, b) => b.z - a.z);
+
+          actors.forEach(act => {
+            const isSpeaking = (spCode === act.code);
+            draw3DCharacter(ctx, w, h, camX, camZ, act, t3d, isSpeaking, isSpeaking ? emo : "neutral");
+          });
+
+          // Narrator Cinema Badge if Narrator (N) is speaking
+          if (spCode === "N") {
+            ctx.fillStyle = "rgba(253, 224, 71, 0.16)";
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(w * 0.5 - 88, 34, 176, 22, 11);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#fde047";
+            ctx.font = "bold 10.5px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("🎬 कहानी सूत्रधार (STORY MODE)", w * 0.5, 48);
+            ctx.textAlign = "left";
+          }
+
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(render3DWorld);
+    }
+
+    function draw3DSkybox(ctx, w, h, env, t) {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      if (env === "haunted_plant" || env === "khooni_bridge") {
+        g.addColorStop(0, "#140826");
+        g.addColorStop(0.55, "#1f1035");
+        g.addColorStop(1, "#090d16");
+      } else if (env === "ice_temple" || env === "love_mansion") {
+        g.addColorStop(0, "#081c3a");
+        g.addColorStop(0.55, "#172554");
+        g.addColorStop(1, "#090d16");
+      } else if (env === "sunken_dam") {
+        g.addColorStop(0, "#042f2e");
+        g.addColorStop(0.55, "#0f172a");
+        g.addColorStop(1, "#060b14");
+      } else if (env === "fire_forge") {
+        g.addColorStop(0, "#2a0a0a");
+        g.addColorStop(0.55, "#451a03");
+        g.addColorStop(1, "#090d16");
+      } else {
+        g.addColorStop(0, "#0f172a");
+        g.addColorStop(0.55, "#1e1b4b");
+        g.addColorStop(1, "#070b14");
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Eerie / Romantic Full Moon in 3D Sky
+      const moonX = w * 0.78 + Math.sin(t * 0.2) * 6;
+      const moonY = h * 0.20;
+      const moonGlow = ctx.createRadialGradient(moonX, moonY, 4, moonX, moonY, 46);
+      moonGlow.addColorStop(0, env === "fire_forge" ? "rgba(251,146,60,0.7)" : "rgba(253,224,71,0.55)");
+      moonGlow.addColorStop(1, "transparent");
+      ctx.fillStyle = moonGlow;
+      ctx.beginPath(); ctx.arc(moonX, moonY, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = env === "fire_forge" ? "#fb923c" : "#fef08a";
+      ctx.beginPath(); ctx.arc(moonX, moonY, 14, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function draw3DFloorGrid(ctx, w, h, camX, camZ, t, env) {
+      const floorY = -38;
+      const lineCol = env === "fire_forge" ? "rgba(251, 146, 60, 0.25)" :
+                      env === "sunken_dam" ? "rgba(0, 245, 212, 0.25)" :
+                      "rgba(129, 140, 248, 0.24)";
+      ctx.strokeStyle = lineCol;
+      ctx.lineWidth = 1.2;
+
+      // Longitudinal 3D lines converging to vanishing point
+      for (let gx = -240; gx <= 240; gx += 40) {
+        const p1 = project3D(gx, floorY, 60, w, h, camX, camZ);
+        const p2 = project3D(gx, floorY, 380, w, h, camX, camZ);
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+      }
+      // Horizontal depth lines scrolling forward
+      const zShift = (t * 28) % 40;
+      for (let gz = 80; gz <= 360; gz += 40) {
+        const zPos = gz - zShift;
+        const p1 = project3D(-240, floorY, zPos, w, h, camX, camZ);
+        const p2 = project3D(240, floorY, zPos, w, h, camX, camZ);
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+      }
+    }
+
+    function draw3DParticles(ctx, w, h, camX, camZ, t, env) {
+      particles3D.forEach(pt => {
+        pt.y += (env === "sunken_dam" ? 0.5 : (env === "love_mansion" ? -0.4 : 0.35)) * pt.sp;
+        if (pt.y > 110) pt.y = -30;
+        if (pt.y < -35) pt.y = 105;
+        const pr = project3D(pt.x + Math.sin(t + pt.idx) * 8, pt.y, pt.z, w, h, camX, camZ);
+        ctx.fillStyle = env === "fire_forge" ? "rgba(251,146,60,0.75)" :
+                        env === "love_mansion" ? "rgba(255,255,255,0.8)" :
+                        "rgba(0,245,212,0.55)";
+        ctx.beginPath();
+        ctx.arc(pr.sx, pr.sy, Math.max(1.2, 2.2 * pr.scale), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function draw3DEnvProp(ctx, w, h, camX, camZ, t, env) {
+      const center = project3D(0, 14, 260, w, h, camX, camZ);
+      const s = center.scale;
+      ctx.save();
+      if (env === "haunted_plant") {
+        // 3D Hyperbolic Cooling Tower + Spinning Turbine Silhouette
+        ctx.fillStyle = "rgba(30, 41, 59, 0.85)";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(center.sx - 38 * s, center.sy + 42 * s);
+        ctx.quadraticCurveTo(center.sx - 22 * s, center.sy, center.sx - 28 * s, center.sy - 46 * s);
+        ctx.lineTo(center.sx + 28 * s, center.sy - 46 * s);
+        ctx.quadraticCurveTo(center.sx + 22 * s, center.sy, center.sx + 38 * s, center.sy + 42 * s);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (env === "khooni_bridge") {
+        // 3D Suspension Bridge Arch
+        ctx.strokeStyle = "#fb7185";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(center.sx - 120 * s, center.sy + 25 * s);
+        ctx.quadraticCurveTo(center.sx, center.sy - 38 * s + Math.sin(t * 2) * 6, center.sx + 120 * s, center.sy + 25 * s);
+        ctx.stroke();
+      } else if (env === "clock_tower") {
+        // Giant 3D Clock Gear
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(center.sx, center.sy - 10 * s, 36 * s, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(center.sx, center.sy - 10 * s);
+        ctx.lineTo(center.sx + Math.cos(t) * 28 * s, center.sy - 10 * s + Math.sin(t) * 28 * s);
+        ctx.stroke();
+      } else {
+        // 3D Rotating Hologram Ring
+        ctx.strokeStyle = "rgba(0, 245, 212, 0.5)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(center.sx, center.sy, 48 * s, 16 * s, Math.sin(t * 0.5) * 0.2, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function draw3DCharacter(ctx, w, h, camX, camZ, actor, t, speaking, emo) {
+      const p = project3D(actor.x, actor.y, actor.z, w, h, camX, camZ);
+      const sc = p.scale * 1.18;
+      const walkSwing = actor.walking ? Math.sin(t * 4.5) : 0;
+      const bob = Math.abs(walkSwing) * 3 * sc + (speaking ? Math.abs(Math.sin(t * 8)) * 3 * sc : 0);
+      const baseX = p.sx;
+      const baseY = p.sy - bob;
+      const m = actor.meta;
+      const blink = Math.sin(t * 0.9 + actor.x) > 0.96;
+
+      ctx.save();
+      // 3D Ground Contact Shadow
+      ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
+      ctx.beginPath();
+      ctx.ellipse(baseX, p.sy + 2 * sc, 22 * sc, 6 * sc, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Active Speaker 3D Aura Ring on Floor
+      if (speaking) {
+        ctx.strokeStyle = m.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(baseX, p.sy + 2 * sc, (26 + Math.sin(t * 8) * 3) * sc, 8 * sc, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // 3D Legs (Walking stride animation)
+      ctx.fillStyle = "#1e293b";
+      const legL = walkSwing * 7 * sc;
+      const legR = -walkSwing * 7 * sc;
+      ctx.beginPath(); ctx.roundRect(baseX - 11 * sc, baseY - 26 * sc + legL * 0.3, 8 * sc, 26 * sc, 4 * sc); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(baseX + 3 * sc, baseY - 26 * sc + legR * 0.3, 8 * sc, 26 * sc, 4 * sc); ctx.fill();
+
+      // Long Hair Back (for Female Characters)
+      if (m.gender === "F") {
+        ctx.fillStyle = m.hair;
+        ctx.beginPath();
+        ctx.ellipse(baseX, baseY - 62 * sc, 22 * sc, 28 * sc, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3D Shaded Torso / Jacket
+      const torsoGrad = ctx.createLinearGradient(baseX - 18 * sc, baseY - 56 * sc, baseX + 18 * sc, baseY - 22 * sc);
+      torsoGrad.addColorStop(0, m.body);
+      torsoGrad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = torsoGrad;
+      ctx.beginPath();
+      ctx.roundRect(baseX - 17 * sc, baseY - 56 * sc, 34 * sc, 33 * sc, 9 * sc);
+      ctx.fill();
+
+      // 3D Animated Arms (Gesturing when speaking, swinging when walking)
+      ctx.strokeStyle = m.skin;
+      ctx.lineWidth = 5.5 * sc;
+      ctx.lineCap = "round";
+      const leftArmAng = speaking ? -0.9 + Math.sin(t * 9) * 0.35 : 0.3 + walkSwing * 0.4;
+      const rightArmAng = speaking ? -1.1 + Math.cos(t * 9) * 0.35 : -0.3 - walkSwing * 0.4;
+      ctx.beginPath();
+      ctx.moveTo(baseX - 16 * sc, baseY - 50 * sc);
+      ctx.lineTo(baseX - (16 + Math.cos(leftArmAng) * 16) * sc, baseY - (50 - Math.sin(leftArmAng) * 16) * sc);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(baseX + 16 * sc, baseY - 50 * sc);
+      ctx.lineTo(baseX + (16 + Math.cos(rightArmAng) * 16) * sc, baseY - (50 - Math.sin(rightArmAng) * 16) * sc);
+      ctx.stroke();
+
+      // 3D Shaded Head
+      const headY = baseY - 72 * sc;
+      const headGrad = ctx.createRadialGradient(baseX - 4 * sc, headY - 4 * sc, 2 * sc, baseX, headY, 18 * sc);
+      headGrad.addColorStop(0, m.skin);
+      headGrad.addColorStop(1, "#b47b56");
+      ctx.fillStyle = headGrad;
+      ctx.beginPath();
+      ctx.ellipse(baseX, headY, 15 * sc, 17 * sc, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hair Cap
+      ctx.fillStyle = m.hair;
+      ctx.beginPath();
+      ctx.arc(baseX, headY - 4 * sc, 16 * sc, Math.PI * 0.98, Math.PI * 2.02);
+      ctx.fill();
+
+      // Eyes
+      if (blink) {
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6 * sc;
+        ctx.beginPath();
+        ctx.moveTo(baseX - 8 * sc, headY - 1 * sc); ctx.lineTo(baseX - 3 * sc, headY - 1 * sc);
+        ctx.moveTo(baseX + 3 * sc, headY - 1 * sc); ctx.lineTo(baseX + 8 * sc, headY - 1 * sc);
+        ctx.stroke();
+      } else {
+        const er = (emo === "shocked" ? 3.2 : 2.3) * sc;
+        [-5.5, 5.5].forEach(ox => {
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(baseX + ox * sc, headY - 1 * sc, er, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = m.role === "ghost" ? "#ef4444" : "#0f172a";
+          ctx.beginPath(); ctx.arc(baseX + ox * sc, headY - 1 * sc, er * 0.6, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Lip-Syncing Mouth
+      const mouthH = speaking ? (Math.abs(Math.sin(t * 11)) * 3.5 + 1) * sc : 0;
+      if (mouthH > 0.8 * sc || emo === "laugh" || emo === "shocked") {
+        ctx.fillStyle = m.gender === "F" ? "#e11d48" : "#7f1d1d";
+        ctx.beginPath();
+        ctx.ellipse(baseX, headY + 7 * sc, 4 * sc, Math.max(mouthH, 2.5 * sc), 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = "#7c2d12"; ctx.lineWidth = 1.5 * sc;
+        ctx.beginPath();
+        ctx.arc(baseX, headY + 6 * sc, 4 * sc, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+
+      // Floating Character Name Tag & Emotion Bubble
+      if (speaking) {
+        const icon = emo === "ghost" ? "👻" : emo === "shocked" ? "😱" : emo === "laugh" ? "😂" : emo === "happy" ? "✨" : "💡";
+        ctx.font = `${Math.round(13 * sc)}px sans-serif`;
+        ctx.fillText(icon, baseX - 6 * sc, headY - 22 * sc);
+      }
+
+      ctx.restore();
+    }
+
+    // Register Offline Service Worker & PWA Install Handler
+    let deferredPrompt = null;
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const ib = document.getElementById("installBtn");
+      if (ib) ib.style.display = "inline-block";
+    });
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+          document.getElementById("installBtn").style.display = "none";
+        });
+      }
+    }
+
+    document.getElementById("histCount").textContent = historyList.length;
+    appendReels(6);
+    render3DWorld();
+  </script>
+</body>
+</html>
